@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CubeLab Solver 2 — two-phase Rubik's Cube solver</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>CubeLab Solver 2</h1>
+  <p class="tagline">A from-scratch two-phase Rubik's Cube solver (Kociemba style), running entirely in your browser.</p>
+</header>
+
+<main>
+  <section class="board-card">
+    <canvas id="cube" width="816" height="612"></canvas>
+    <p id="status" class="status">Ready. Hit “Scramble”, then “Solve”.</p>
+    <div class="controls">
+      <button id="btn-scramble">Scramble</button>
+      <button id="btn-solve">Solve</button>
+      <button id="btn-prev">◀ Step back</button>
+      <button id="btn-play">▶ Play</button>
+      <button id="btn-next">Step ▶</button>
+      <button id="btn-reset">Reset</button>
+    </div>
+    <p class="counts" id="counts">Scramble: — · Solution: — · Step: —</p>
+  </section>
+
+  <section class="panel">
+    <h2>Scramble</h2>
+    <p id="scramble-text" class="moves">—</p>
+    <h2>Solution</h2>
+    <div id="solution-list" class="moves-list"><span class="hint">No solution yet.</span></div>
+    <h2>How it works</h2>
+    <p class="how">
+      The cube is modelled as 54 stickers with 3D positions and normals, so a face
+      turn is a literal rotation of one layer. From that model the solver derives a
+      cubie state and runs a two-phase search: phase&nbsp;1 orients every piece and
+      brings the four slice edges home; phase&nbsp;2 finishes inside the subgroup
+      &lt;U, D, R2, L2, F2, B2&gt;. Both phases are IDA* searches guided by pruning
+      tables generated in the browser by breadth-first search — nothing is
+      precomputed or shipped. Typical solutions run 20–24 moves.
+    </p>
+  </section>
+</main>
+
+<footer>
+  <p>CubeLab Solver 2 · TypeScript solver in <code>../main.ts</code> · MIT licensed</p>
+</footer>
+
+<script src="solver.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
